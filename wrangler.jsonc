@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "robertmpollum-cube",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./rubiks-cube/dist-web"
+  },
+  "routes": [
+    { "pattern": "cube.robertmpollum.fyi", "custom_domain": true }
+  ]
+}
