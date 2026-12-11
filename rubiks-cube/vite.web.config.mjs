@@ -4,7 +4,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    base: './', // relative asset paths, so the site works from any folder (e.g. GitHub Pages)
+    base: './', // relative asset paths, so the site works from any folder (subdomain or subfolder)
     build: {
         outDir: 'dist-web',
         emptyOutDir: true,

@@ -26,7 +26,12 @@ The Electron app and the website are built from the same `index.html` and `src/r
 
 ## Continuous integration and the website
 
-`.github/workflows/web.yml` type-checks and runs the unit and browser tests on every push and pull request. Pushes to `main` also build the website and publish it to GitHub Pages. To turn publishing on, set **Settings > Pages > Source** to **GitHub Actions** once.
+`.github/workflows/web.yml` type-checks and runs the unit and browser tests on every push and pull request.
+
+The website is served by Cloudflare Workers at `cube.robertmpollum.fyi`, configured in `wrangler.jsonc` at the repository root. It serves the static files in `rubiks-cube/dist-web`, so whatever deploys it must build them first:
+
+- **From Cloudflare (Workers Builds, connected to this repository):** build command `cd rubiks-cube && npm ci && npm run build:web`, deploy command `npx wrangler deploy`, root directory `/`.
+- **By hand:** `cd rubiks-cube && npm run build:web`, then `npx wrangler deploy` from the repository root.
 
 ## Where data is saved
 
@@ -74,7 +79,7 @@ The code is split so that everything except `electron/` and `platform/` can run 
     - [x] Move the game out of the Electron preload script into the renderer
     - [x] Separate code into `core` / `view` / `ui` / `app` / `platform` / `electron`
     - [x] Create a storage adapter interface (`platform/types.ts`) so storage can be swapped
-    - [x] Add a web build target and publish it (GitHub Pages, see below)
+    - [x] Add a web build target and publish it (Cloudflare, see above)
     - [x] Account sync on the app side: automatic background sync (can be turned off per device), settings per account, solves merged across devices. API contract in [`docs/sync-api.md`](docs/sync-api.md); mock server for development
     - [ ] Add individual user log in that allows different people to access their cube data on the web (see [`docs/sign-in-checklist.md`](docs/sign-in-checklist.md))
     - [ ] Build the real sync API to the contract
